@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic-settings==2.7.1
+motor==3.6.1
+python-multipart==0.0.20
+python-dotenv==1.0.1
+email-validator==2.2.0
+
+# Optional dependencies for future scraping and ML features:
+# httpx
+# beautifulsoup4
+# lxml
+# playwright
+# opencv-python
+# Pillow
+# numpy
+# open-clip-torch
+# torch

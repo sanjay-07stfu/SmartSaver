@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-sans antialiased;
+}
+
+.loading-spinner {
+  @apply border-4 border-gray-200 border-t-primary rounded-full w-8 h-8 animate-spin;
+}
