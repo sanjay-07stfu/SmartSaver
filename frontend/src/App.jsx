@@ -86,36 +86,47 @@ function App() {
   const paginatedProducts = sortedProducts.slice(startIdx, startIdx + itemsPerPage)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.14),_transparent_32%),radial-gradient(circle_at_top_right,_rgba(16,185,129,0.14),_transparent_28%),linear-gradient(180deg,_#f8fbff_0%,_#eef4ff_42%,_#f8fafc_100%)] text-slate-900">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.55)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.55)_1px,transparent_1px)] bg-[size:72px_72px] opacity-20" />
+
       {/* Header */}
-      <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <h1 className="text-3xl font-bold text-primary">SmartSaver</h1>
-          <p className="text-gray-600 mt-1">Find the best prices across e-commerce marketplaces</p>
+      <header className="relative border-b border-white/60 bg-white/70 shadow-sm shadow-slate-200/60 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">SmartSaver</h1>
+              <p className="mt-1 max-w-2xl text-sm text-slate-600 sm:text-base">
+                Compare prices across marketplaces, switch views instantly, and move from search to savings faster.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 shadow-sm">
+              Fast price comparison
+            </div>
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {/* Search Section */}
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mb-8 overflow-hidden rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur md:p-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {/* URL Search */}
             <div>
-              <h2 className="text-lg font-semibold text-gray-800 mb-4">Search by URL</h2>
+              <h2 className="mb-4 text-lg font-semibold text-slate-800">Search by URL</h2>
               <form onSubmit={handleURLSearch}>
-                <div className="flex gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="url"
                     placeholder="https://amazon.com/dp/..."
                     value={productUrl}
                     onChange={(e) => setProductUrl(e.target.value)}
-                    className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-primary focus:ring-4 focus:ring-blue-100"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="bg-primary hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center gap-2"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
                   >
                     <Search className="w-5 h-5" />
                     Search
@@ -126,12 +137,12 @@ function App() {
 
             {/* Image Upload */}
             <div>
-              <h2 className="text-lg font-semibold text-gray-800 mb-4">Search by Image</h2>
-              <form onSubmit={handleImageUpload} className="flex gap-2">
-                <label className="flex-1 flex items-center justify-center px-4 py-3 border-2 border-dashed border-primary rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
+              <h2 className="mb-4 text-lg font-semibold text-slate-800">Search by Image</h2>
+              <form onSubmit={handleImageUpload} className="flex flex-col gap-2 sm:flex-row">
+                <label className="flex flex-1 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-primary px-4 py-3 transition-colors hover:bg-blue-50">
                   <div className="text-center">
                     <Upload className="w-5 h-5 text-primary mx-auto mb-1" />
-                    <span className="text-sm text-gray-600">
+                    <span className="text-sm text-slate-600">
                       {selectedFile ? selectedFile.name : 'Click to upload'}
                     </span>
                   </div>
@@ -145,7 +156,7 @@ function App() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-primary hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+                  className="rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
                 >
                   Upload
                 </button>
@@ -164,23 +175,23 @@ function App() {
         {results && !loading && (
           <div>
             {/* Results Header */}
-            <div className="bg-white rounded-xl shadow p-6 mb-6">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="mb-6 rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-800">
+                  <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                     {results.product_title}
                   </h2>
-                  <p className="text-gray-600 text-sm mt-1">
+                  <p className="mt-1 text-sm text-slate-600">
                     Found {results.total_matches} matches from {results.source_marketplace}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3">
                   {/* Sort */}
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-slate-700 outline-none focus:border-primary focus:ring-4 focus:ring-blue-100"
                   >
                     <option value="price">Sort by Price</option>
                     <option value="rating">Sort by Rating</option>
@@ -216,24 +227,24 @@ function App() {
 
             {/* Results Content */}
             {viewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {paginatedProducts.map((product, idx) => (
                   <ProductCard key={idx} product={product} />
                 ))}
               </div>
             ) : (
-              <div className="mb-8">
+              <div className="mb-8 overflow-hidden rounded-3xl border border-white/70 bg-white/85 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur">
                 <ResultsTable products={paginatedProducts} />
               </div>
             )}
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="flex justify-center items-center gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -241,10 +252,10 @@ function App() {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`px-4 py-2 rounded-lg transition-colors ${
+                    className={`rounded-xl px-4 py-2 transition-colors ${
                       currentPage === page
                         ? 'bg-primary text-white'
-                        : 'border border-gray-300 hover:bg-gray-50'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {page}
@@ -253,7 +264,7 @@ function App() {
                 <button
                   onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                 </button>
@@ -267,9 +278,9 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-800 text-white mt-16 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-gray-400">SmartSaver &copy; 2026. Find better prices, save more money.</p>
+      <footer className="relative mt-16 border-t border-white/60 bg-slate-950/90 py-8 text-white">
+        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="text-sm text-slate-300">SmartSaver &copy; 2026. Find better prices, save more money.</p>
         </div>
       </footer>
     </div>

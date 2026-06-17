@@ -2,10 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  @apply font-sans antialiased;
+  @apply font-sans antialiased text-slate-900 bg-slate-50;
+  min-height: 100vh;
+  margin: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.2);
+  color: #0f172a;
 }
 
 .loading-spinner {
-  @apply border-4 border-gray-200 border-t-primary rounded-full w-8 h-8 animate-spin;
+  @apply h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-primary;
 }
