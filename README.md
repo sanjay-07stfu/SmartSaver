@@ -10,7 +10,7 @@ A full-stack e-commerce price comparison web application that helps users find t
 ✅ **Price History** - Track price changes over time for specific products
 ✅ **Modern UI** - Responsive React frontend with sorting, filtering, and pagination
 ✅ **Fast Performance** - In-memory TTL caching for frequently compared products
-✅ **MongoDB Persistence** - Store search history and price data for analytics
+
 
 ## Tech Stack
 
